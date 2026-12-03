@@ -18,9 +18,9 @@ Usage:
     python 09_saschibot_active_inference_arm_lift.py
 """
 
-from dataclasses import dataclass
-import numpy as np
 import time
+
+import numpy as np
 
 
 def _rot_x(theta: float) -> np.ndarray:
@@ -79,7 +79,7 @@ class SaschibotArmLiftKinematics:
 
     def forward_kinematics(self, q: np.ndarray) -> tuple[np.ndarray, list[np.ndarray]]:
         """Computes end-effector TCP position in base_link frame.
-        
+
         q[0] = d_lift (prismatic travel in meters)
         q[1..6] = arm joint angles in radians
         """

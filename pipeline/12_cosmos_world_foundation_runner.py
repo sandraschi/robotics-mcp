@@ -23,7 +23,6 @@ import logging
 import math
 import os
 import sys
-import time
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
@@ -89,7 +88,7 @@ class NVIDIACosmosRunner:
     ):
         self.checkpoint = checkpoint
         self.quantization = quantization
-        
+
         # Detect dual-GPU setup
         cuda_count = 0
         try:
@@ -132,7 +131,7 @@ class NVIDIACosmosRunner:
         # Generate or use provided trajectory
         if not action_trajectory:
             action_trajectory = [(0.25, 0.0) for _ in range(horizon_steps)]
-        
+
         steps: list[CosmosRolloutStep] = []
         cur_x = 0.0
         cur_y = 0.0

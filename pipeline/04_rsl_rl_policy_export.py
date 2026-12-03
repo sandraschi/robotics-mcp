@@ -10,6 +10,7 @@ Usage:
 
 import argparse
 from pathlib import Path
+
 import torch
 import torch.nn as nn
 
@@ -41,10 +42,10 @@ def export_policy(checkpoint_path: str, output_path: str, num_observations: int 
 
     print(f"[INFO] Loading RSL-RL checkpoint: {ckpt_file}...")
     device = torch.device("cpu")
-    
+
     # In real pipeline, load state dict:
     # state_dict = torch.load(ckpt_file, map_location=device)
-    
+
     # Construct model architecture matching RSL-RL
     raw_actor = nn.Sequential(
         nn.Linear(num_observations, 512),

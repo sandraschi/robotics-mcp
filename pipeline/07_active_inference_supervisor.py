@@ -25,9 +25,10 @@ Usage:
     python 07_active_inference_supervisor.py
 """
 
-from dataclasses import dataclass
-import numpy as np
 import time
+from dataclasses import dataclass
+
+import numpy as np
 
 
 @dataclass

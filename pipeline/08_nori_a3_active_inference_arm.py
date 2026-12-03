@@ -14,9 +14,10 @@ Usage:
     python 08_nori_a3_active_inference_arm.py
 """
 
-from dataclasses import dataclass, field
-import numpy as np
 import time
+from dataclasses import dataclass
+
+import numpy as np
 
 
 def _rot_x(theta: float) -> np.ndarray:

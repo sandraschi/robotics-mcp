@@ -11,7 +11,6 @@ Usage:
 """
 
 import argparse
-import sys
 
 # 1. Start Isaac Sim SimulationApp before any Omni / Isaac imports
 from isaaclab.app import AppLauncher
@@ -28,20 +27,16 @@ app_launcher = AppLauncher(args_cli)
 simulation_app = app_launcher.app
 
 # 2. Post-app launch imports
-import torch
+from isaaclab.assets import ArticulationCfg, AssetBaseCfg
 from isaaclab.envs import ManagerBasedRLEnv, ManagerBasedRLEnvCfg
-from isaaclab.managers import EventTermCfg as EventTerm
 from isaaclab.managers import ObservationGroupCfg as ObsGroup
 from isaaclab.managers import ObservationTermCfg as ObsTerm
 from isaaclab.managers import RewardTermCfg as RewTerm
-from isaaclab.managers import SceneEntityCfg
 from isaaclab.scene import InteractiveSceneCfg
-from isaaclab.assets import ArticulationCfg, AssetBaseCfg
-from isaaclab.sim import SimulationCfg, PhysxCfg
+from isaaclab.sim import PhysxCfg, SimulationCfg
 from isaaclab.utils import configclass
 
 # RSL-RL wrapper
-from rsl_rl.runners import OnPolicyRunner
 
 
 @configclass

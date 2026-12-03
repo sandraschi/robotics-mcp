@@ -13,7 +13,6 @@ Usage:
 """
 
 import argparse
-from pathlib import Path
 
 
 def mutate_usd(input_path: str, output_path: str, articulation_root: str = "/World/Robot"):
@@ -37,7 +36,7 @@ def mutate_usd(input_path: str, output_path: str, articulation_root: str = "/Wor
         # Fallback to stage default prim or first prim
         root_prim = stage.GetDefaultPrim()
         if not root_prim.IsValid():
-            root_prim = list(stage.Traverse())[0]
+            root_prim = next(iter(stage.Traverse()))
 
     print(f"[INFO] Configuring Articulation Root on: {root_prim.GetPath()}")
     UsdPhysics.ArticulationRootAPI.Apply(root_prim)

@@ -12,9 +12,9 @@ Loads: D:/Dev/repos/rust-saschirob-mcp/simulation/mujoco/saschirob.xml
 """
 
 from pathlib import Path
-import numpy as np
-import mujoco
 
+import mujoco
+import numpy as np
 
 MJCF_PATH = Path(r"D:\Dev/repos/rust-saschirob-mcp/simulation/mujoco/saschirob.xml")
 
@@ -143,7 +143,7 @@ class MuJoCoActiveInferenceWholeBody:
         q_des = np.clip(q_obs + dq, self.q_min, self.q_max)
 
         # Step MuJoCo physics for 20 ms (10 substeps of 2 ms)
-        substeps = max(1, int(round(control_dt / self.model.opt.timestep)))
+        substeps = max(1, round(control_dt / self.model.opt.timestep))
         for _ in range(substeps):
             self._apply_ctrl(q_des)
             mujoco.mj_step(self.model, self.data)

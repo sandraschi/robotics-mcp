@@ -12,13 +12,14 @@ Usage:
 """
 
 import time
+
 import numpy as np
 
 try:
-    import rclpy
+    import rclpy  # noqa: F401 - availability probe
     from rclpy.node import Node
-    from std_msgs.msg import Bool, Float64MultiArray, Header
     from sensor_msgs.msg import JointState
+    from std_msgs.msg import Bool, Float64MultiArray, Header  # noqa: F401
 except ImportError:
     class Node:
         def __init__(self, name): self.name = name
