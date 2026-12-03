@@ -303,6 +303,11 @@ class RobotNavigationTool:
         except Exception as e:
             return handle_tool_error("_handle_virtual_navigation", e, robot_id=robot.robot_id, action=action)
 
+        return format_error_response(
+            f"Unsupported navigation action: {action!r} on platform {robot.platform!r}",
+            error_type="validation_error",
+        )
+
     async def _handle_physical_navigation(
         self,
         robot: Any,

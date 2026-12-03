@@ -254,7 +254,7 @@ class WorkflowExecutor:
         try:
             # Execute based on step type
             if step.type == StepType.MCP_TOOL:
-                result = await self._execute_mcp_tool_step(step, variables, step_outputs, execution_id)
+                result = await self._execute_mcp_tool_step(step, variables, step_outputs)
                 # Store MCP tool call details in result
                 step_result.mcp_tool_call = result.get("mcp_tool_call")
                 step_result.mcp_tool_response = result.get("mcp_tool_response")
@@ -299,6 +299,7 @@ class WorkflowExecutor:
         workflow_id: str,
         variables: dict[str, Any],
         execution_id: str | None = None,
+        debug_mode: bool = False,
     ) -> str:
         """Execute workflow.
 
@@ -306,6 +307,7 @@ class WorkflowExecutor:
             workflow_id: Workflow identifier.
             variables: Execution variables.
             execution_id: Optional execution ID (for resuming).
+            debug_mode: Pause at every step (see _check_breakpoint).
 
         Returns:
             Execution ID.
@@ -332,7 +334,9 @@ class WorkflowExecutor:
                 self.storage.update_execution_status(execution_id, ExecutionStatus.RUNNING, current_step_id=step.id)
 
                 # Execute step
-                step_result = await self._execute_step(step, variables, step_outputs, execution_id)
+                step_result = await self._execute_step(
+                    step, variables, step_outputs, execution_id, debug_mode=debug_mode
+                )
 
                 # Handle step failure
                 if step_result.status == StepExecutionStatus.FAILED:

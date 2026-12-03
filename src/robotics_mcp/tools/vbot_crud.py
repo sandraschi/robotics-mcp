@@ -1,5 +1,6 @@
 """Virtual Robot CRUD tool - Create, Read, Update, Delete for virtual robots."""
 
+import asyncio
 import json
 from typing import Any, Literal
 
@@ -483,8 +484,6 @@ class VbotCrudTool:
 
                 # Unity is available - attempt real spawn with timeout protection
                 try:
-                    import asyncio
-
                     pos = position or {"x": 0.0, "y": 0.0, "z": 0.0}
                     scale_val = scale or 1.0
 
@@ -546,7 +545,7 @@ class VbotCrudTool:
                 )
                 return result
             elif platform == "resonite":
-                return await self._spawn_in_resonite(robot_id, position, scale_val, robot_type)
+                return await self._spawn_in_resonite(robot_id, position, scale, robot_type)
             else:
                 return format_unavailable_error(
                     f"{platform} integration",
@@ -666,8 +665,6 @@ class VbotCrudTool:
 
                 # Unity available - attempt real update with timeout
                 try:
-                    import asyncio
-
                     pos = None
                     if position:
                         pos = {
@@ -753,8 +750,6 @@ class VbotCrudTool:
 
                 # Unity available - attempt real delete with timeout
                 try:
-                    import asyncio
-
                     result = await asyncio.wait_for(
                         call_mounted_server_tool(
                             self.mounted_servers,

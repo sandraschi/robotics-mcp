@@ -1573,6 +1573,11 @@ class RobotControlTool:
         except Exception as e:
             return handle_tool_error("_handle_virtual_robot", e, robot_id=robot.robot_id, action=action)
 
+        return format_error_response(
+            f"Unsupported virtual robot action: {action!r} on platform {robot.platform!r}",
+            error_type="validation_error",
+        )
+
     async def handle_action(self, robot_id: str, action: str, params: dict[str, Any]) -> dict[str, Any]:
         """Handle robot action (for HTTP API).
 

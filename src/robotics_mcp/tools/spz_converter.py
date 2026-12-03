@@ -119,7 +119,7 @@ class SPZConverterTool:
                     )
 
             except Exception as e:
-                return handle_tool_error("spz_converter", e, operation=operation)
+                return handle_tool_error("spz_converter", e, action=operation)
 
     async def _check_spz_support(self) -> dict[str, Any]:
         """Check available .spz conversion tools."""

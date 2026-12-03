@@ -468,7 +468,7 @@ class DroneControlTool:
                 elif operation == "set_parameter":
                     return await self._set_parameter(drone, param_name, param_value)
                 elif operation == "get_parameters":
-                    return await self._get_parameters(drone)
+                    return await self._get_parameters(drone, [param_name] if param_name else None)
                 else:
                     return format_error_response(f"Unknown flight control operation: {operation}")
 
@@ -721,11 +721,11 @@ class DroneControlTool:
             {"drone_id": drone.id, "follow_me": False, "status": "inactive"},
         )
 
-    async def _set_home_location(self, drone, lat: float, lon: float) -> dict[str, Any]:
+    async def _set_home_location(self, drone, lat: float, lon: float, alt: float | None = None) -> dict[str, Any]:
         """Set home/RTL location."""
         return format_success_response(
             f"Drone {drone.id} home location set",
-            {"drone_id": drone.id, "home": {"lat": lat, "lon": lon}, "status": "set"},
+            {"drone_id": drone.id, "home": {"lat": lat, "lon": lon, "alt": alt}, "status": "set"},
         )
 
     # Advanced flight control operations
@@ -797,7 +797,7 @@ class DroneControlTool:
 
     async def _get_parameters(self, drone, param_names: list[str] | None) -> dict[str, Any]:
         """Get drone parameters."""
-        params = {name: f"mock_value_{name}" for name in param_names}
+        params = {name: f"mock_value_{name}" for name in (param_names or [])}
         return format_success_response(
             f"Drone {drone.id} parameters retrieved", {"drone_id": drone.id, "parameters": params}
         )

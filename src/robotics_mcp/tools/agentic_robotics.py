@@ -10,7 +10,6 @@ from typing import Any
 import structlog
 from fastmcp import Context
 
-from ..utils.error_handler import handle_tool_error
 from ..utils.response_builders import (
     build_error_response,
     build_robotics_error_response,
@@ -47,7 +46,6 @@ class AgenticRoboticsTool:
         """Register SEP-1577 agentic robotics tools."""
 
         @self.mcp.tool
-        @handle_tool_error
         async def autonomous_robotics_task(
             task_description: str,
             available_robots: list[str] | None = None,
@@ -184,7 +182,6 @@ class AgenticRoboticsTool:
                 )
 
         @self.mcp.tool
-        @handle_tool_error
         async def intelligent_manufacturing_workflow(
             product_type: str,
             production_requirements: dict[str, Any],
@@ -315,7 +312,6 @@ class AgenticRoboticsTool:
                 )
 
         @self.mcp.tool
-        @handle_tool_error
         async def autonomous_robotics_batch_processor(
             batch_tasks: list[dict[str, Any]],
             batch_strategy: str = "parallel",

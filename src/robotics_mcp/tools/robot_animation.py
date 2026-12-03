@@ -316,6 +316,11 @@ class RobotAnimationTool:
         except Exception as e:
             return handle_tool_error("_handle_virtual_animation", e, robot_id=robot.robot_id, action=action)
 
+        return format_error_response(
+            f"Unsupported animation action: {action!r} on platform {robot.platform!r}",
+            error_type="validation_error",
+        )
+
     async def _handle_physical_animation(
         self,
         robot: Any,

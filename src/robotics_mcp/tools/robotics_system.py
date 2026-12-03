@@ -294,7 +294,7 @@ class RoboticsSystemTool:
                 next_steps=next_steps,
             )
         except Exception as e:
-            return handle_tool_error("robotics_system", e, operation="status")
+            return handle_tool_error("robotics_system", e, action="status")
 
     async def _handle_list_robots(self, robot_type: str | None, is_virtual: bool | None) -> dict[str, Any]:
         """Handle list_robots operation."""

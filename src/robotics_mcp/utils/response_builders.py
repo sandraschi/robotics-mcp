@@ -49,7 +49,7 @@ def build_success_response(
 def build_error_response(
     error: str,
     error_code: str,
-    message: str,
+    message: str | None = None,
     recovery_options: list[str] | None = None,
     suggestions: list[str] | None = None,
     **kwargs,
@@ -59,7 +59,8 @@ def build_error_response(
     Args:
         error: Short error description
         error_code: Machine-readable error code
-        message: Detailed error message
+        message: Detailed error message (defaults to ``error``; 11 callers in
+            robot_behavior.py omitted it and crashed with TypeError on the error path)
         recovery_options: Steps to recover from the error
         suggestions: Alternative approaches or preventive measures
         **kwargs: Additional response fields
@@ -78,7 +79,7 @@ def build_error_response(
         "success": False,
         "error": error,
         "error_code": error_code,
-        "message": message,
+        "message": message if message is not None else error,
     }
 
     if recovery_options:

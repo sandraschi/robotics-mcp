@@ -334,6 +334,7 @@ async def hue_get_movement_events(robot_id: str = "hue_bridge") -> dict[str, Any
     except Exception as e:
         return build_robotics_error_response(
             error=f"Failed to get Hue movement events: {e!s}",
+            robot_type="hue",
             sensor_type="hue_homeaware",
             robot_id=robot_id,
         )
@@ -353,6 +354,7 @@ async def hue_get_sensor_status(robot_id: str = "hue_bridge") -> dict[str, Any]:
     except Exception as e:
         return build_robotics_error_response(
             error=f"Failed to get Hue sensor status: {e!s}",
+            robot_type="hue",
             sensor_type="hue_homeaware",
             robot_id=robot_id,
         )
@@ -372,6 +374,7 @@ async def hue_get_movement_zones(robot_id: str = "hue_bridge") -> dict[str, Any]
     except Exception as e:
         return build_robotics_error_response(
             error=f"Failed to get Hue movement zones: {e!s}",
+            robot_type="hue",
             sensor_type="hue_homeaware",
             robot_id=robot_id,
         )

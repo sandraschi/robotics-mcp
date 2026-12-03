@@ -230,10 +230,9 @@ class RobotManufacturingTool:
                 return handle_tool_error(
                     "robot_manufacturing",
                     e,
-                    device_id=device_id,
-                    device_type=device_type,
-                    category=category,
+                    robot_id=device_id,
                     action=action,
+                    context={"device_type": device_type, "category": category},
                 )
 
     async def _handle_3d_printer(self, device_id: str, category: str, action: str, **kwargs) -> dict[str, Any]:
@@ -254,9 +253,9 @@ class RobotManufacturingTool:
             return handle_tool_error(
                 "_handle_3d_printer",
                 e,
-                device_id=device_id,
-                category=category,
+                robot_id=device_id,
                 action=action,
+                context={"category": category},
             )
 
     async def _handle_3d_printer_control(self, device_id: str, action: str, **kwargs) -> dict[str, Any]:
@@ -365,28 +364,28 @@ class RobotManufacturingTool:
                 },
             )
         except Exception as e:
-            return handle_tool_error("_octoprint_start_print", e, device_id=device_id, file_path=file_path)
+            return handle_tool_error("_octoprint_start_print", e, robot_id=device_id, context={"file_path": file_path})
 
     async def _octoprint_stop_print(self, device_id: str) -> dict[str, Any]:
         """Stop current print job."""
         try:
             return format_success_response("Print stopped", data={"device_id": device_id, "status": "stopped"})
         except Exception as e:
-            return handle_tool_error("_octoprint_stop_print", e, device_id=device_id)
+            return handle_tool_error("_octoprint_stop_print", e, robot_id=device_id)
 
     async def _octoprint_pause_print(self, device_id: str) -> dict[str, Any]:
         """Pause current print job."""
         try:
             return format_success_response("Print paused", data={"device_id": device_id, "status": "paused"})
         except Exception as e:
-            return handle_tool_error("_octoprint_pause_print", e, device_id=device_id)
+            return handle_tool_error("_octoprint_pause_print", e, robot_id=device_id)
 
     async def _octoprint_resume_print(self, device_id: str) -> dict[str, Any]:
         """Resume paused print job."""
         try:
             return format_success_response("Print resumed", data={"device_id": device_id, "status": "printing"})
         except Exception as e:
-            return handle_tool_error("_octoprint_resume_print", e, device_id=device_id)
+            return handle_tool_error("_octoprint_resume_print", e, robot_id=device_id)
 
     async def _octoprint_get_status(self, device_id: str) -> dict[str, Any]:
         """Get printer status."""
@@ -406,7 +405,7 @@ class RobotManufacturingTool:
                 },
             )
         except Exception as e:
-            return handle_tool_error("_octoprint_get_status", e, device_id=device_id)
+            return handle_tool_error("_octoprint_get_status", e, robot_id=device_id)
 
     async def _octoprint_get_progress(self, device_id: str) -> dict[str, Any]:
         """Get print progress."""
@@ -423,7 +422,7 @@ class RobotManufacturingTool:
                 },
             )
         except Exception as e:
-            return handle_tool_error("_octoprint_get_progress", e, device_id=device_id)
+            return handle_tool_error("_octoprint_get_progress", e, robot_id=device_id)
 
     async def _octoprint_get_temperatures(self, device_id: str) -> dict[str, Any]:
         """Get temperature readings."""
@@ -438,7 +437,7 @@ class RobotManufacturingTool:
                 },
             )
         except Exception as e:
-            return handle_tool_error("_octoprint_get_temperatures", e, device_id=device_id)
+            return handle_tool_error("_octoprint_get_temperatures", e, robot_id=device_id)
 
     async def _octoprint_get_webcam(self, device_id: str) -> dict[str, Any]:
         """Get webcam stream URL."""
@@ -452,7 +451,7 @@ class RobotManufacturingTool:
                 },
             )
         except Exception as e:
-            return handle_tool_error("_octoprint_get_webcam", e, device_id=device_id)
+            return handle_tool_error("_octoprint_get_webcam", e, robot_id=device_id)
 
     # Placeholder implementations for other operations
     async def _octoprint_set_temperature(self, device_id: str, temperature: dict[str, float]) -> dict[str, Any]:

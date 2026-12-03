@@ -317,7 +317,7 @@ class RobotModelTools:
                 else:
                     return format_error_response(f"Unknown operation: {operation}", error_type="validation_error")
             except Exception as e:
-                return handle_tool_error("robot_model", e, operation=operation)
+                return handle_tool_error("robot_model", e, action=operation)
 
     async def _handle_create(
         self,
@@ -356,7 +356,7 @@ class RobotModelTools:
                 texture_style,
             )
         except Exception as e:
-            return handle_tool_error("robot_model", e, operation="create")
+            return handle_tool_error("robot_model", e, action="create")
 
     async def _handle_import(
         self,
@@ -394,7 +394,7 @@ class RobotModelTools:
             else:
                 return format_error_response(f"Unsupported platform: {platform}", error_type="validation_error")
         except Exception as e:
-            return handle_tool_error("robot_model", e, operation="import")
+            return handle_tool_error("robot_model", e, action="import")
 
     async def _handle_export(
         self,
@@ -429,7 +429,7 @@ class RobotModelTools:
                     robot_id=robot_id,
                 )
         except Exception as e:
-            return handle_tool_error("robot_model", e, operation="export")
+            return handle_tool_error("robot_model", e, action="export")
 
     async def _handle_convert(
         self,
@@ -457,7 +457,7 @@ class RobotModelTools:
 
             return await self._convert_via_blender(source_path, source_format, target_format, target_path)
         except Exception as e:
-            return handle_tool_error("robot_model", e, operation="convert")
+            return handle_tool_error("robot_model", e, action="convert")
 
         # Legacy individual tools removed - consolidated into robot_model portmanteau above
         # Keeping method signatures for reference but not registering as tools:
@@ -1413,6 +1413,11 @@ except Exception as save_error:
             logger.error("Blender model creation failed", robot_type=robot_type, error=str(e))
             return format_error_response(f"Model creation failed: {e!s}", error_type="creation_error")
 
+        return format_error_response(
+            "Model creation finished without a result (blender server not mounted for export?)",
+            error_type="creation_error",
+        )
+
     async def _create_textures_via_gimp(self, robot_type: str, texture_style: str) -> list[str]:
         """Create placeholder textures via gimp-mcp HTTP sim-art pipeline."""
         texture_paths: list[str] = []
@@ -1544,6 +1549,10 @@ except Exception as save_error:
         except Exception as e:
             logger.error("Blender conversion failed", error=str(e))
             return format_error_response(f"Blender conversion failed: {e!s}", error_type="conversion_error")
+
+        return format_error_response(
+            f"Conversion to {target_format} produced no output file", error_type="conversion_error"
+        )
 
     async def _handle_spz_check(self) -> dict[str, Any]:
         """Check available .spz conversion tools (from spz_converter.py)."""
