@@ -22,7 +22,8 @@ One MCP server for physical robots (Dreame vacuums, Yahboom ROS, Elegoo, Nori A3
 | **[Android Doctrine](docs/doctrine/README.md)** | Safety, legal, and operational standards for the android fleet |
 | **[Setup Prerequisites](docs/guides/SETUP_PREREQUISITES.md)** | Unity, VRChat, peer MCP servers when you need the full stack |
 | **[Crash protection (watchfiles)](WATCHFILES_README.md)** | Auto-restart and health checks |
-| **[Autonomous Robotics Pipeline](pipeline/README.md)** | 11-stage CAD -> OpenUSD -> Isaac Lab (RSL-RL / GR00T N1.5 / Newton) -> Genie 4 World Model Dojo -> ROS 2 -> Active Inference (`saschibot` & `Nori A3`) |
+| **[Autonomous Robotics Pipeline](pipeline/README.md)** | 11-stage CAD -> OpenUSD -> Isaac Lab (RSL-RL / GR00T N1.5 / Newton) -> Genie 4 World Model Dojo -> ROS 2 -> Active Inference (`saschibot` & `Nori A3`); stage **13** cognitive aerial harness (`open-drone-mcp`) |
+| **[Cognitive aerial integration](docs/COGNITIVE_AERIAL_INTEGRATION.md)** | Thin UDP/MAVLink stack vs ROS 2 spine; links to MCD `docs/robotics/COGNITIVE_ROBOTICS_STACK.md` |
 | **[Gemini Robotics Distillations](docs/gemini_distillations/INDEX.md)** | 18-part synthesis of CAD/USD pipelines, Isaac Lab RL, Genie 4 World Model Dojo, `ros2_control`, and Active Inference (FEP) |
 | **[Hardware Reference](docs/hardware/)** | Subsystem histology (`TELESCOPIC_LIFT`, `ROLLING_BASE`, `ARMS`, `GRIPPERS_HANDS`, `DOCK_STATION`, `HEAD_SENSORS_SCREEN`) |
 
