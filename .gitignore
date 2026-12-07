@@ -87,3 +87,7 @@ Xiaomi-cloud-tokens-extractor
 
 Xiaomi-cloud-tokens-extractor
 
+
+# editor and agent backup files
+*.bak-*
+*.bak_*
