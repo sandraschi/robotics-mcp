@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Stage 12: NVIDIA Cosmos World Foundation Model (WFM) Runner & Dojo Bridge.
 
+STATUS: MOCK ONLY. No Cosmos checkpoint is loaded and no GPU work is done. The rollout
+is a small hand-written formula steered by keywords in the prompt. The description
+below is the intended design, not what the code does today.
+
 Interfaces NVIDIA's Cosmos open-weights physical AI world foundation models
 with NVIDIA Isaac Lab, MuJoCo, and ROS 2 across single or dual-GPU setups:
 - Single GPU mode: Sequential time-sliced rollout on RTX 4090 (24 GB VRAM)
@@ -71,6 +75,7 @@ class CosmosRolloutReport:
     success: bool
     mean_divergence_m: float
     max_divergence_m: float
+    execution_mode: str = "mock"
     steps: list[CosmosRolloutStep] = field(default_factory=list)
     metadata: dict[str, Any] = field(default_factory=dict)
 
@@ -125,8 +130,10 @@ class NVIDIACosmosRunner:
         horizon_steps: int = 32,
         dt: float = 0.02,
     ) -> CosmosRolloutReport:
-        """Executes an action-conditioned rollout through the Cosmos model."""
-        logger.info("Executing Cosmos WFM Rollout: '%s' (Horizon: %d, dt: %.3fs)", prompt, horizon_steps, dt)
+        """Computes a mock rollout from prompt keywords and the action trajectory."""
+        logger.info(
+            "Starting MOCK rollout, Cosmos is not called: '%s' (Horizon: %d, dt: %.3fs)", prompt, horizon_steps, dt
+        )
 
         # Generate or use provided trajectory
         if not action_trajectory:
@@ -177,7 +184,7 @@ class NVIDIACosmosRunner:
         max_div = max(divergences) if divergences else 0.0
 
         report = CosmosRolloutReport(
-            model_name="NVIDIA Cosmos WFM",
+            model_name="mock (Cosmos not called)",
             checkpoint_slug=self.checkpoint,
             quantization=self.quantization,
             topology=asdict(self.topology),
@@ -188,8 +195,8 @@ class NVIDIACosmosRunner:
             max_divergence_m=round(max_div, 4),
             steps=steps,
             metadata={
-                "foundation_ecosystem": "NVIDIA Physical AI (Isaac Lab + GR00T)",
-                "tokenizer": "nvidia/Cosmos-Tokenizer-CI8x8",
+                "model_called": False,
+                "data_source": "hand-written mock formula, not evidence of robot safety",
                 "recommended_dual_gpu_setup": "Primary RTX 4090 24GB + Secondary 16GB eGPU (OCuLink)",
                 "concurrency_ready": self.topology.dual_gpu_active,
             },
@@ -232,6 +239,7 @@ def main() -> int:
 
     summary = {
         "model": report.model_name,
+        "mode": report.execution_mode,
         "checkpoint": report.checkpoint_slug,
         "quantization": report.quantization,
         "dual_gpu_active": report.topology["dual_gpu_active"],
@@ -245,7 +253,7 @@ def main() -> int:
     }
 
     print("\n" + "=" * 65)
-    print(" NVIDIA COSMOS WORLD FOUNDATION MODEL ROLLOUT REPORT ")
+    print(" MOCK WORLD MODEL REPORT - NVIDIA COSMOS WAS NOT CALLED ")
     print("=" * 65)
     print(json.dumps(summary, indent=2))
     print("=" * 65)

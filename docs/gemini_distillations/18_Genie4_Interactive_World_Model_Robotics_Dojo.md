@@ -66,8 +66,7 @@ py pipeline/11_genie4_world_model_evaluator.py \
   --dt 0.02
 ```
 
-When API access is granted, export your key:
-```bash
-$env:GEMINI_API_KEY="your-preview-key"
-py pipeline/11_genie4_world_model_evaluator.py --mode live
-```
+The script never calls Genie 4. The mock is a hand-written formula, so its numbers say
+nothing about how a robot would behave. `--mode live` is not implemented and exits with
+code 2, with or without an API key. (Until 2026-12-31 it returned the mock numbers
+labelled as live Genie 4 output; treat older "live" reports as mock.)

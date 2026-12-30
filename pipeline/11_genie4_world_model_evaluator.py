@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """Stage 11: Genie 4 Interactive World Model Evaluator & Rollout Bridge.
 
+STATUS: MOCK ONLY. Nothing here calls Genie 4. The rollout is a small hand-written
+formula steered by keywords in the prompt ("wet", "box"), useful for exercising the
+report format and nothing else. `--mode live` fails with not_implemented. The
+workflow below is the intended design, not what the code does today.
+
 Interfaces Google DeepMind's Genie 4 (Gemini-powered neural world model) with the
 autonomous robotics pipeline, operating alongside MuJoCo and NVIDIA Isaac Lab.
 
@@ -20,7 +25,6 @@ import argparse
 import json
 import logging
 import math
-import os
 import sys
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -61,16 +65,21 @@ class WorldModelEvaluationReport:
 
 
 class Genie4WorldModelEvaluator:
-    """Evaluates robot policy trajectories inside DeepMind Genie 4 simulated scenarios."""
+    """Produces mock rollouts in the Genie 4 report format. No model is called."""
 
     def __init__(
         self,
-        api_key: str | None = None,
         mode: str = "mock",
         max_allowed_divergence: float = 0.25,
     ):
-        self.api_key = api_key or os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
-        self.mode = "live" if (mode == "live" and self.api_key) else "mock"
+        if mode == "live":
+            raise NotImplementedError(
+                "not_implemented: live Genie 4 rollouts do not exist in this script, with or without an API key. "
+                "Use --mode mock for hand-written sample numbers."
+            )
+        if mode != "mock":
+            raise ValueError(f"unknown mode {mode!r}, expected 'mock' or 'live'")
+        self.mode = mode
         self.max_allowed_divergence = max_allowed_divergence
         logger.info(
             "Initialized Genie 4 Evaluator [Mode: %s, Max Divergence: %.2f]",
@@ -86,9 +95,9 @@ class Genie4WorldModelEvaluator:
         horizon_steps: int = 32,
         dt: float = 0.02,
     ) -> WorldModelEvaluationReport:
-        """Runs an interactive world-model rollout conditioned on prompt and robot commands."""
+        """Computes a mock rollout from prompt keywords and robot commands."""
         logger.info(
-            "Starting Genie 4 rollout: '%s' (Horizon: %d steps, dt: %.3fs)",
+            "Starting MOCK rollout, no world model is called: '%s' (Horizon: %d steps, dt: %.3fs)",
             scenario_prompt,
             horizon_steps,
             dt,
@@ -171,10 +180,9 @@ class Genie4WorldModelEvaluator:
             estop_triggered=estop_triggered,
             frames=frames,
             metadata={
-                "foundation_model": "Google DeepMind Genie 4",
-                "orchestration": "Gemini Omni + Gemini Flash",
-                "physics_anchor": "MuJoCo 3.x Contact Gating",
-                "safety_supervisor": "Laplace Active Inference (FEP)",
+                "foundation_model": None,
+                "model_called": False,
+                "data_source": "hand-written mock formula, not evidence of robot safety",
             },
         )
         return report
@@ -206,7 +214,7 @@ def main() -> int:
         "--mode",
         choices=["mock", "live"],
         default="mock",
-        help="Execution mode (mock preview harness or live Gemini/Genie API)",
+        help="mock: hand-written sample numbers. live: not implemented, exits with code 2",
     )
     parser.add_argument(
         "--out",
@@ -217,7 +225,11 @@ def main() -> int:
 
     args = parser.parse_args()
 
-    evaluator = Genie4WorldModelEvaluator(mode=args.mode)
+    try:
+        evaluator = Genie4WorldModelEvaluator(mode=args.mode)
+    except NotImplementedError as e:
+        print(json.dumps({"success": False, "error_type": "not_implemented", "error": str(e)}))
+        return 2
     report = evaluator.generate_rollout(
         scenario_prompt=args.prompt,
         horizon_steps=args.horizon,
@@ -236,7 +248,7 @@ def main() -> int:
     }
 
     print("\n" + "=" * 65)
-    print(" GENIE 4 INTERACTIVE WORLD MODEL EVALUATION REPORT ")
+    print(" MOCK WORLD MODEL REPORT - GENIE 4 WAS NOT CALLED ")
     print("=" * 65)
     print(json.dumps(summary, indent=2))
     print("=" * 65)
