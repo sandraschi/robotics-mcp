@@ -12,6 +12,7 @@ import asyncio
 import json
 import logging
 import os
+import re
 import socket
 import subprocess
 import sys
@@ -64,6 +65,9 @@ for logger_name in ["mcp.server.lowlevel.server", "fastmcp", "uvicorn", "watchfi
     logging.getLogger(logger_name).setLevel(logging.WARNING)
 
 logger = get_logger(__name__)
+
+# Registry ids are words joined by "." or "/". Anything else ("..", a drive, a backslash) could leave the repos folder.
+_APP_ID = re.compile(r"\w[\w-]*(?:[./]\w[\w-]*)*", re.ASCII)
 
 
 class RoboticsConfig(BaseModel):
@@ -358,7 +362,7 @@ class RoboticsMCP:
                         "id": app_id,
                     }
                 candidates = []
-                for cand in [app_id, app_id.replace("-mcp", "")] if app_id else []:
+                for cand in [app_id, app_id.replace("-mcp", "")] if _APP_ID.fullmatch(app_id) else []:
                     mcd = Path(r"D:\Dev\repos\mcp-central-docs\starts") / f"{cand}-start.bat"
                     if mcd.exists():
                         candidates.append(str(mcd))

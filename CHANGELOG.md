@@ -1,6 +1,10 @@
 
 ## [Unreleased] — 2026-09-03
 
+### Security
+
+- `/api/apps/ensure` refuses app ids that lead out of the repos folder (`..`, a drive or a network path), so it can no longer start scripts from elsewhere.
+
 ### Verified
 - **Nori A3 integration (robotics-mcp ↔ norirobotics-mcp) is now live end-to-end verified**,
   not just code/offline-reviewed. `norirobotics-mcp` happened to be running on its default
